@@ -119,8 +119,8 @@ sources:
     sha256: d8144e4585dd5f78632168dbcf65b5e10b7cf5006b7625ecb06445653d567bd9
     bytes: 232840934
     manual_steps: >-
-      In a browser, open https://www.oecd.org/en/data/datasets/pisa-2022-database.html (the
-      2012 page shows a bot check), then the url here, and save the zip to the path.
+      In a browser, open https://www.oecd.org/en/data/datasets/pisa-2012-database.html, then
+      the url here, and save the zip to the path.
   - id: pisa2012-sas-control
     title: "PISA 2012 SAS control file for the student questionnaire data (layout, labels, formats)"
     kind: codebook
@@ -265,7 +265,7 @@ sources:
     bytes: 5201529
     manual_steps: >-
       Download the PDF from UNESCO's NEQMAP mirror (the url). The OECD's own copy is on
-      www.oecd.org behind a bot check. Allen downloaded it on 2026-11-20.
+      www.oecd.org behind a bot check. Downloaded by hand on 2026-11-20.
     note: >-
       Published by the OECD; this copy is from UNESCO Bangkok's NEQMAP library. Used for Fay's
       factor (Chapter 8, pp. 139-140) and the BELONG scale's items (pp. 51, 332-334).
@@ -297,3 +297,20 @@ sources:
     sha256: 91a95d8914c46099965c1cb39556268e6f0d5532428a7ff7e5c27a8543f5b3b4
     bytes: 11929324
     note: NCES's technical report for the US data. Used for Fay's factor (section 10, p. 66).
+  - id: oecd-terms
+    title: "OECD Terms and Conditions (saved with a headless browser; the site refuses plain scripts)"
+    kind: other
+    format: html
+    url: "https://www.oecd.org/en/about/terms-conditions.html"
+    path: data/raw/terms/oecd-terms-conditions.html
+    redistribution: unknown
+    acquisition: manual
+    manual_steps: >
+      Open https://www.oecd.org/en/about/terms-conditions.html in a browser and save the page as
+      data/raw/terms/oecd-terms-conditions.html. The page's collapsed sections ("Permitted Use"
+      under Data, and the written-content sections) are in the saved HTML.
+    fetched_on: "2026-11-29"
+    bytes: 2189514
+    sha256: 057566eb4be7042fdb1859a73cce17896fa76e20e4027a2359e7f231b872c0d3
+    note: >
+      Evidence for the terms in dataset.yaml. The page says "Last updated on 1 July 2024".

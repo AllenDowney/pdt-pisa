@@ -4,8 +4,10 @@ standard_version: "0.1"
 id: pisa
 kind: survey
 title: "Programme for International Student Assessment (PISA), student questionnaire"
+short_title: PISA
 publisher:
   name: "Organisation for Economic Co-operation and Development (OECD)"
+  short_name: OECD
   url: "https://www.oecd.org/en/about/programmes/pisa.html"
 url: "https://webfs.oecd.org/pisa2022/index.html"
 description: >-
@@ -13,18 +15,52 @@ description: >-
   a student questionnaire, every three years since 2000 (2022 was delayed a year). Each
   cycle is its own database. This repo covers the student questionnaire file of the 2012,
   2015, 2018 and 2022 cycles.
+scope: "selected from the student questionnaire file: the identifiers, the student weight, sex, grade, the ESCS index, the sense-of-belonging items and index, and the plausible values in reading; the converted files keep four countries' rows (United States, United Kingdom, Germany, Japan)"
+citation: >-
+  OECD (2015), PISA 2012 Database,
+  https://www.oecd.org/en/data/datasets/pisa-2012-database.html (accessed on 2026-11-19). OECD (2017), PISA 2015 Database, https://webfs.oecd.org/pisa/ (accessed on
+  2026-11-19). OECD (2020), PISA 2018 Database, https://webfs.oecd.org/pisa2018/ (accessed
+  on 2026-11-19). OECD (2024), PISA 2022 Database, https://webfs.oecd.org/pisa2022/
+  (accessed on 2026-11-19).
+citation_note: >-
+  No citation from the OECD was found for these databases (2026-11-30): the 2012 database
+  page shows none, and the 2015-2022 pages couldn't be read (they're behind a bot check).
+  These follow the format the
+  OECD's Terms and Conditions give for that case: "OECD (year), (dataset name),(data source)
+  DOI or URL (accessed on (date))". The year is that of the student data file pdt-pisa uses
+  (the date inside its zip archive), not necessarily when the OECD first published the
+  database.
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 terms:
   url: "https://www.oecd.org/en/about/terms-conditions.html"
   summary: >
-    OECD Terms and Conditions: data may be extracted, downloaded, copied, adapted, printed, distributed, shared and embedded for any purpose, even commercial, with credit to the OECD using the dataset's citation. Written content published since 1 July 2024 is CC BY 4.0; earlier written content may be used, copied, distributed and adapted with citation, but commercial translation needs authorisation. Allen Downey decided on 2026-11-19 that data, documentation and metadata ship and that LLM processing is allowed, with an OECD credit as the notice.
-  notice: "Source: OECD, PISA database (2012, 2015, 2018 and 2022 student questionnaire data files). Cite each dataset as the OECD asks."
+    The OECD's Terms and Conditions (saved 2026-11-29; "Last updated on 1 July 2024") say that
+    you can "extract from, download, copy, adapt, print, distribute, share and embed Data for
+    any purpose, even for commercial use", and that you "must give appropriate credit to the
+    OECD by using the citation associated with the relevant Data". When sharing or licensing
+    work created using the Data, you agree to include the same acknowledgment requirement in
+    any sub-licenses, and to require further sub-licensees to do the same. So the credit
+    requirement passes on to anyone who reuses pdt-pisa's work. Written content published
+    before 1 July 2024, such as the codebooks and questionnaires, may be used, copied,
+    distributed and adapted with credit; an adaptation must carry the OECD's disclaimer
+    (below) and must not use the OECD's logo or visual identity.
+  basis: >
+    The Terms and Conditions allow the data to be
+    shared with credit, and the codebook text to be adapted with credit and the OECD's
+    disclaimer. pdt-pisa's records are an adaptation of the OECD's written content, so its
+    notice carries the disclaimer with the credit line. The sub-licence condition is met by
+    stating the credit requirement in the README and on the site, without a change to the
+    LICENSE.
+  notice: >-
+    Source: OECD, PISA 2012, 2015, 2018 and 2022 Databases. This is an adaptation of an original work by the OECD. The opinions expressed
+    and arguments employed in this adaptation should not be reported as representing the
+    official views of the OECD or of its Member countries.
   data: ship
   documentation: ship
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
-  reviewed_on: "2026-11-19"
+  reviewed_on: "2026-11-30"
 design:
   weights: [W_FSTUWT]
   replicates:
@@ -36,18 +72,27 @@ design:
       BRR-FAY WEIGHTS n". Fay's factor is 0.5 in 2012, 2015 and 2018 (their releases give it,
       with sources). No source here gives it for 2022, so it's left out here.
   note: >-
-    W_FSTUWT is the "FINAL TRIMMED NONRESPONSE ADJUSTED STUDENT WEIGHT". Variance comes from
-    the replicate weights, not from strata and PSUs, so `strata` and `psu` are left out.
-    2012 names its replicates W_FSTR1-80 (its release overrides this). The replicate weights
-    have no records: this design names them, and they're plain columns in the data files. The
-    plausible values (PV1READ-PV10READ; PV1READ-PV5READ in 2012) are the group `<release>.pv-read`.
+    W_FSTUWT is the "FINAL TRIMMED NONRESPONSE ADJUSTED STUDENT WEIGHT". It sums to a
+    country's estimated population of 15-year-old students, not to its sample size (checked
+    2026-11-29: in 2022, about 3.66 million for the United States and 681,000 for Germany).
+    Sampling variance comes from the 80 replicate weights (W_FSTR1-80 in 2012, W_FSTURWT1-80
+    from 2015), by Fay's method; each release's design gives its source. The replicate weights
+    are plain columns in the data files, without pages here. (The 2022 file also has STRATUM,
+    the explicit sampling stratum, which pdt-pisa doesn't cover.) Reading scores are plausible
+    values, 5 in 2012 and 10 from 2015: not test scores, but draws from the range of scores a
+    student could have. NCES's Technical Report for PISA 2018 (p. 66): an analysis "should be
+    undertaken 10 times, once for each plausible value. The results would then be averaged, and
+    any significance tests would have to be adjusted for variation between the first 10 sets of
+    results. A special provision also needs to be made in the estimation of the standard
+    errors." So a standard error combines the replicate-weight variance and the variation
+    between plausible values; the IEA's IDB Analyzer and similar tools do both.
 data_rows:
   column: CNT
   in: [USA, GBR, DEU, JPN]
 dimensions:
   wave:
     label: "cycle"
-    note: The assessment year. Each cycle is one release, so a release holds one wave.
+    note: The assessment year. Each cycle is its own database, documented here as its own release.
   form:
     label: "questionnaire form"
     column: QuestID
@@ -60,6 +105,11 @@ releases:
   - id: "2012"
     label: "PISA 2012 Database"
     status: current
+    note: >-
+      The PISA 2012 Technical Report (Chapter 3, Figure 3.2, a note to BELONG) says: "This
+      scale has been extended from 6 to 9 items in 2012. Trend analyses should only involve the 6
+      common items (i.e. ST87Q01 to ST87Q06)." In 2012 BELONG is built from ST87Q01-ST87Q09; from
+      2015 the battery has six items (ST034Q01TA-ST034Q06TA).
     sources: [pisa2012-sas-control, pisa2012-spss-control, nces-pisa2012-stu-questionnaire-a,
               nces-pisa2012-stu-questionnaire-b, nces-pisa2012-stu-questionnaire-c, pisa2012-techrep]
     design:
@@ -79,8 +129,8 @@ releases:
       - id: student
         label: "Student questionnaire data file (INT_STU12_DEC03.txt)"
         description: >-
-          Fixed-width text laid out by the SAS control file. The common-format file here
-          holds four countries' rows only (`data_rows`).
+          Fixed-width text laid out by the SAS control file. pdt-pisa's converted file keeps
+          the rows of four countries: the United States, the United Kingdom, Germany and Japan.
         sources: [pisa2012-stu]
         key: [CNT, SCHOOLID, StIDStd]
   - id: "2015"
@@ -102,7 +152,8 @@ releases:
       - id: student
         label: "Student questionnaire data file (CY6_MS_CMB_STU_QQQ.sav)"
         description: >-
-          The common-format file here holds four countries' rows only (`data_rows`).
+          pdt-pisa's converted file keeps the rows of four countries: the United States, the
+          United Kingdom, Germany and Japan.
         sources: [pisa2015-stu]
         key: [CNTSTUID]
   - id: "2018"
@@ -124,7 +175,8 @@ releases:
       - id: student
         label: "Student questionnaire data file (CY07_MSU_STU_QQQ.sav)"
         description: >-
-          The common-format file here holds four countries' rows only (`data_rows`).
+          pdt-pisa's converted file keeps the rows of four countries: the United States, the
+          United Kingdom, Germany and Japan.
         sources: [pisa2018-stu]
         key: [CNTSTUID]
   - id: "2022"
@@ -135,6 +187,7 @@ releases:
       - id: student
         label: "Student questionnaire data file (CY08MSP_STU_QQQ.SAV)"
         description: >-
-          The common-format file here holds four countries' rows only (`data_rows`).
+          pdt-pisa's converted file keeps the rows of four countries: the United States, the
+          United Kingdom, Germany and Japan.
         sources: [pisa2022-stu]
         key: [CNTSTUID]

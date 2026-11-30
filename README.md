@@ -2,7 +2,7 @@
 
 Metadata for the [Programme for International Student Assessment (PISA), student questionnaire](https://webfs.oecd.org/pisa2022/index.html), built to the [PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit) standard.
 
-**Status:** a slice (PublicDataToolkit Task 45): 103-104 variables in each of four cycles, 2012, 2015, 2018 and 2022, with data for four countries.
+**Status:** a slice: 23 or 24 variables with records in each of four cycles, 2012, 2015, 2018 and 2022 (the data files have 103 or 104 columns, with the 80 replicate weights), and data for four countries.
 
 <!-- The sections below are required, in this order (STANDARD.md §2.3; pdt check C11). Replace each placeholder. -->
 
@@ -25,9 +25,13 @@ The variables are the identifiers (country, school, student; in 2012 also the qu
 
 ## Terms of use
 
-The terms are at https://www.oecd.org/en/about/terms-conditions.html. The OECD lets its data be copied, adapted and redistributed for any purpose, with credit; written content since July 2024 is CC BY 4.0. Allen Downey reviewed the terms on 2026-11-19: the data, documentation and metadata may ship, and the documentation may be processed by an LLM. The decision is in [`dataset.yaml`](dataset.yaml). Credit the source:
+The OECD's [Terms and Conditions](https://www.oecd.org/en/about/terms-conditions.html) let its data be copied, adapted and redistributed for any purpose, but you **must give credit to the OECD** using each database's citation (see "How to cite"). That requirement passes on: if you share or license work built from pdt-pisa's files or records, you must include the same credit requirement, and require anyone you pass it to to do the same.
 
-> Source: OECD, PISA database (2012, 2015, 2018 and 2022 student questionnaire data files). Cite each dataset as the OECD asks.
+pdt-pisa's records adapt the OECD's codebooks and questionnaires, so they carry the OECD's disclaimer. Any copy or reuse must keep this notice:
+
+> Source: OECD, PISA 2012, 2015, 2018 and 2022 Databases. This is an adaptation of an original work by the OECD. The opinions expressed and arguments employed in this adaptation should not be reported as representing the official views of the OECD or of its Member countries.
+
+The terms were reviewed on 2026-11-30: the data, documentation and metadata ship. The decision and its basis are in [`dataset.yaml`](dataset.yaml).
 
 ## How to get the data
 
@@ -50,7 +54,14 @@ The 2012 files and the 2022 questionnaire are on www.oecd.org, which refuses scr
 
 ## How to cite
 
-The data: cite each cycle's database as the OECD asks, in its terms' format: OECD (year), (dataset name), (data source) DOI or URL (accessed on (date)). The 2022 database, for instance, is at https://webfs.oecd.org/pisa2022/index.html.
+The data: the OECD's pages give no citation for these databases, so cite each in the format its terms give for that case, OECD (year), (dataset name), (data source) DOI or URL (accessed on (date)):
+
+- OECD (2015), PISA 2012 Database, https://www.oecd.org/en/data/datasets/pisa-2012-database.html (accessed on 2026-11-19).
+- OECD (2017), PISA 2015 Database, https://webfs.oecd.org/pisa/ (accessed on 2026-11-19).
+- OECD (2020), PISA 2018 Database, https://webfs.oecd.org/pisa2018/ (accessed on 2026-11-19).
+- OECD (2024), PISA 2022 Database, https://webfs.oecd.org/pisa2022/ (accessed on 2026-11-19).
+
+The year is that of the student data file pdt-pisa uses, not necessarily when the OECD first published the database; use your own access date.
 
 This repo: pdt-pisa, PublicDataToolkit metadata for the PISA student questionnaire.
 
