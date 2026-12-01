@@ -35,6 +35,8 @@ The terms were reviewed on 2026-11-30: the data, documentation and metadata ship
 
 ## How to get the data
 
+Start with [`USING.md`](USING.md): install the shared library and `load` variables by name, every release stacked, with a report of where each column came from.
+
 The files are listed in [`sources.yaml`](sources.yaml), with where to get each and its checksum. The 2015-2022 files and the codebooks come from webfs.oecd.org:
 
 ```bash
