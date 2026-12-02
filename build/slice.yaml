@@ -70,13 +70,26 @@ releases:
 rescaled: {ESCS: pisa-data-files-page, BELONG: null}
 
 # How each kind of variable was produced, and what its values are (STANDARD.md §4.1).
+# role (Task 82, STANDARD §4.1; Claude, PublicDataToolkit Task 82, 2026-12-02): form is the questionnaire form a
+# student was assigned (2012's rotation), the publisher's bookkeeping; sex and grade are the publisher's recodes
+# ("Derived" in their labels); the indexes (ESCS, BELONG) and the plausible values are scaled by the publisher
+# from the items, so they are recodes, not answers; replicate weights are design.
+# Where one release's variable differs from its kind's role (Claude, PublicDataToolkit Task 82, 2026-12-02).
+role_overrides:
+  "2012":
+    ST04Q01:
+      role: answer
+      variable_type: response
+      note: >-
+        The 2012 file has the gender item itself: its label is "Gender", and the questionnaire asks "Are you
+        female or male?" (Female 1, Male 2; NCES's US Form A, Q3). The standardized recode, ST004D01T, begins in 2015.
 kinds:
-  id:         {variable_type: administrative, measure: identifier}
-  form:       {variable_type: administrative, measure: categorical}
-  weight:     {variable_type: weight, measure: weight}
-  replicate:  {variable_type: weight, measure: weight}
-  sex:        {variable_type: recode, measure: categorical}
-  grade:      {variable_type: recode, measure: ordinal}
-  belonging:  {variable_type: response, measure: ordinal}
-  index:      {variable_type: computed, measure: continuous}
-  pv:         {variable_type: computed, measure: continuous}
+  id:         {variable_type: administrative, measure: identifier, role: identifier}
+  form:       {variable_type: administrative, measure: categorical, role: administrative}
+  weight:     {variable_type: weight, measure: weight, role: weight}
+  replicate:  {variable_type: weight, measure: weight, role: design}
+  sex:        {variable_type: recode, measure: categorical, role: recode}
+  grade:      {variable_type: recode, measure: ordinal, role: recode}
+  belonging:  {variable_type: response, measure: ordinal, role: answer}
+  index:      {variable_type: computed, measure: continuous, role: recode}
+  pv:         {variable_type: computed, measure: continuous, role: recode}

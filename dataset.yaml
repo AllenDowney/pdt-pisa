@@ -103,6 +103,7 @@ dimensions:
       on forms B and C.
 releases:
   - id: "2012"
+    kind: wave   # one PISA cycle (STANDARD §2.1)
     label: "PISA 2012 Database"
     status: current
     note: >-
@@ -134,6 +135,7 @@ releases:
         sources: [pisa2012-stu]
         key: [CNT, SCHOOLID, StIDStd]
   - id: "2015"
+    kind: wave   # one PISA cycle (STANDARD §2.1)
     label: "PISA 2015 Database"
     status: current
     sources: [pisa2015-codebook, nces-pisa2015-stu-questionnaire, pisa-data-files-page, nces-pisa2015-techrep]
@@ -157,6 +159,7 @@ releases:
         sources: [pisa2015-stu]
         key: [CNTSTUID]
   - id: "2018"
+    kind: wave   # one PISA cycle (STANDARD §2.1)
     label: "PISA 2018 Database"
     status: current
     sources: [pisa2018-codebook, nces-pisa2018-stu-questionnaire, pisa-data-files-page, nces-pisa2018-techrep]
@@ -180,6 +183,7 @@ releases:
         sources: [pisa2018-stu]
         key: [CNTSTUID]
   - id: "2022"
+    kind: wave   # one PISA cycle (STANDARD §2.1)
     label: "PISA 2022 Database"
     status: current
     sources: [pisa2022-codebook, pisa2022-stu-questionnaire, pisa-data-files-page]

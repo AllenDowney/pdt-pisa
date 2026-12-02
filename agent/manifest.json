@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.3.2",
- "inputs_sha256": "d4c1b3771f8e475e4868a461891c74aaf010c1cc745b9ef2585994c54570d844",
- "generator_sha256": "a960332552d78033c3b466d28999c233df687f01464ba183a6693141f561a91e",
+ "pdt_version": "0.4.0",
+ "inputs_sha256": "cc4733f3ed8fae7667ccd01f0331f52c89b809c571b4ad38a5d7edae74127043",
+ "generator_sha256": "e843f153432dd2d3b1c42ea05ecdd7c6f08e2404597e69466196f25343d97250",
  "dataset": "pisa",
  "max_tokens": 20000,
  "shards": [
@@ -29,7 +29,7 @@
      "path": "shards/table/2012-student.jsonl",
      "form": "jsonl",
      "variables": 23,
-     "tokens": 8252
+     "tokens": 8361
     },
     {
      "path": "shards/table/2012-student.txt",
@@ -63,7 +63,7 @@
      "path": "shards/table/2015-student.jsonl",
      "form": "jsonl",
      "variables": 24,
-     "tokens": 11336
+     "tokens": 11447
     },
     {
      "path": "shards/table/2015-student.txt",
@@ -97,7 +97,7 @@
      "path": "shards/table/2018-student.jsonl",
      "form": "jsonl",
      "variables": 24,
-     "tokens": 8161
+     "tokens": 8272
     },
     {
      "path": "shards/table/2018-student.txt",
@@ -131,7 +131,7 @@
      "path": "shards/table/2022-student.jsonl",
      "form": "jsonl",
      "variables": 24,
-     "tokens": 7961
+     "tokens": 8072
     },
     {
      "path": "shards/table/2022-student.txt",
@@ -175,7 +175,7 @@
      "path": "shards/group/2022-pv-read.jsonl",
      "form": "jsonl",
      "variables": 10,
-     "tokens": 1942
+     "tokens": 1987
     },
     {
      "path": "shards/group/2022-pv-read.txt",
@@ -217,7 +217,7 @@
      "path": "shards/group/2022-belonging.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 2811
+     "tokens": 2838
     },
     {
      "path": "shards/group/2022-belonging.txt",
@@ -261,7 +261,7 @@
      "path": "shards/group/2018-pv-read.jsonl",
      "form": "jsonl",
      "variables": 10,
-     "tokens": 2004
+     "tokens": 2049
     },
     {
      "path": "shards/group/2018-pv-read.txt",
@@ -303,7 +303,7 @@
      "path": "shards/group/2018-belonging.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 3030
+     "tokens": 3057
     },
     {
      "path": "shards/group/2018-belonging.txt",
@@ -347,7 +347,7 @@
      "path": "shards/group/2015-pv-read.jsonl",
      "form": "jsonl",
      "variables": 10,
-     "tokens": 1942
+     "tokens": 1987
     },
     {
      "path": "shards/group/2015-pv-read.txt",
@@ -389,7 +389,7 @@
      "path": "shards/group/2015-belonging.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 6213
+     "tokens": 6240
     },
     {
      "path": "shards/group/2015-belonging.txt",
@@ -433,7 +433,7 @@
      "path": "shards/group/2012-pv-read.jsonl",
      "form": "jsonl",
      "variables": 5,
-     "tokens": 1318
+     "tokens": 1341
     },
     {
      "path": "shards/group/2012-pv-read.txt",
@@ -475,7 +475,7 @@
      "path": "shards/group/2012-belonging.jsonl",
      "form": "jsonl",
      "variables": 9,
-     "tokens": 4336
+     "tokens": 4376
     },
     {
      "path": "shards/group/2012-belonging.txt",
