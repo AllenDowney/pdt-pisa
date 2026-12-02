@@ -113,15 +113,17 @@ def common(rec, fields, release, kind, cfg, source, name):
     rec["measure"], rec["variable_type"] = facts["measure"], facts["variable_type"]
     fields["measure"] = {**hand, "note": f"By kind of variable ({kind}) in build/slice.yaml."}
     fields["variable_type"] = dict(fields["measure"])
-    # role by kind of variable, or by role_overrides for one release's variable; its origin (as measure's)
-    # waits for v0.4.1, which allows role in provenance.fields.
+    # role by kind of variable, or by role_overrides for one release's variable
     rec["role"] = facts["role"]
+    fields["role"] = dict(fields["measure"])
     if (o := (cfg.get("role_overrides") or {}).get(str(release), {}).get(name)):
         rec["role"] = o["role"]
+        override = {**hand, "author": "Claude (PublicDataToolkit Task 82)", "date": "2026-12-02",
+                    "note": " ".join(o["note"].split())}
+        fields["role"] = override
         if o.get("variable_type"):
             rec["variable_type"] = o["variable_type"]
-            fields["variable_type"] = {**hand, "author": "Claude (PublicDataToolkit Task 82)", "date": "2026-12-02",
-                                       "note": " ".join(o["note"].split())}
+            fields["variable_type"] = override
     rec["availability"] = [{"wave": int(release)}]
     fields["availability"] = {"origin": "data_file", "source": source,
                               "note": "Each cycle is one release; the variable is in its file."}
