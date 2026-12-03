@@ -402,9 +402,11 @@ def links_between(old, new, recs_old, recs_new, cfg, codebook_new):
             notes += [f"code {c} {va[c]!r} -> {vb[c]!r}" for c in changed]
         out.append({"from": {"release": old, "table": TABLE, "name": n},
                     "to": {"release": new, "table": TABLE, "name": n}, "relations": relations,
-                    "origin": {"origin": "rule", "rule": rule, "rule_version": version, "source": codebook_new},
-                    "note": "The same name in consecutive cycles, with the same codebook label once the cycle's "
-                            "stem is removed." + (" Changed: " + "; ".join(notes) + "." if notes else "")})
+                    # The rule's account of what it compared belongs to its origin, not a note on the data
+                    # (the changes page lists the code and label differences itself).
+                    "origin": {"origin": "rule", "rule": rule, "rule_version": version, "source": codebook_new,
+                               "note": "The same name in consecutive cycles, with the same codebook label once the "
+                                       "cycle's stem is removed." + (" Changed: " + "; ".join(notes) + "." if notes else "")}})
     return out, report
 
 

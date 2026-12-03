@@ -55,6 +55,9 @@ terms:
     Source: OECD, PISA 2012, 2015, 2018 and 2022 Databases. This is an adaptation of an original work by the OECD. The opinions expressed
     and arguments employed in this adaptation should not be reported as representing the
     official views of the OECD or of its Member countries.
+  # OECD requires credit for the data by its citation (dataset.yaml's citation), and the disclaimer
+  # only for adapted written content, which pdt-pisa's records are (Task 82 phase 3, 2026-12-03).
+  notice_condition: anyone who adapts OECD written content ("If you adapt the content, you must ... add the following disclaimer along with the attribution to the original work")
   data: ship
   documentation: ship
   metadata: ship
@@ -63,6 +66,7 @@ terms:
   reviewed_on: "2026-11-30"
 design:
   weights: [W_FSTUWT]
+  domains: [CNT]
   replicates:
     prefix: W_FSTURWT
     n: 80
@@ -115,6 +119,7 @@ releases:
               nces-pisa2012-stu-questionnaire-b, nces-pisa2012-stu-questionnaire-c, pisa2012-techrep]
     design:
       weights: [W_FSTUWT]
+      domains: [CNT]
       replicates:
         prefix: W_FSTR
         n: 80
@@ -141,6 +146,7 @@ releases:
     sources: [pisa2015-codebook, nces-pisa2015-stu-questionnaire, pisa-data-files-page, nces-pisa2015-techrep]
     design:
       weights: [W_FSTUWT]
+      domains: [CNT]
       replicates:
         prefix: W_FSTURWT
         n: 80
@@ -165,6 +171,7 @@ releases:
     sources: [pisa2018-codebook, nces-pisa2018-stu-questionnaire, pisa-data-files-page, nces-pisa2018-techrep]
     design:
       weights: [W_FSTUWT]
+      domains: [CNT]
       replicates:
         prefix: W_FSTURWT
         n: 80
